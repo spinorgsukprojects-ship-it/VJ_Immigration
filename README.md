@@ -45,3 +45,26 @@ http://127.0.0.1:8002
 - The main stylesheet is `assets/css/style.css`.
 - The main script is `assets/js/script.js`.
 - Hero and section images live in `assets/images`.
+
+## Firebase Hosting
+
+This project includes `firebase.json` for Firebase Hosting.
+
+Log in and connect a Firebase project:
+
+```bash
+firebase login
+firebase use --add
+```
+
+Preview locally with Firebase Hosting:
+
+```bash
+npm run firebase:serve
+```
+
+Deploy:
+
+```bash
+npm run deploy
+```

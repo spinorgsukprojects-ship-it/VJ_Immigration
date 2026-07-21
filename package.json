@@ -5,6 +5,8 @@
   "description": "Static website for VJ's Nationwide Services.",
   "scripts": {
     "start": "python3 -m http.server 8000",
-    "start:local": "python3 -m http.server 8002 --bind 127.0.0.1"
+    "start:local": "python3 -m http.server 8002 --bind 127.0.0.1",
+    "firebase:serve": "firebase emulators:start --only hosting",
+    "deploy": "firebase deploy --only hosting"
   }
 }
