@@ -2,7 +2,7 @@
   "name": "vj-immigration-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Static website for VJ's Nationwide Services.",
+  "description": "Static website for VJ's Immigration Consultant.",
   "scripts": {
     "start": "python3 -m http.server 8000",
     "start:local": "python3 -m http.server 8002 --bind 127.0.0.1",

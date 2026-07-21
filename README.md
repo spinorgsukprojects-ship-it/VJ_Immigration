@@ -1,6 +1,6 @@
-# VJ's Nationwide Services Website
+# VJ's Immigration Consultant Website
 
-Static marketing website for VJ's Nationwide Services, covering immigration document preparation, legal consultation coordination, tax services, notary support, and DOJ & FBI Live Scan fingerprinting.
+Static marketing website for VJ's Immigration Consultant, covering immigration document preparation, legal support coordination, tax services, administrative work, notary support, and DOJ & FBI Live Scan fingerprinting.
 
 ## Project Structure
 

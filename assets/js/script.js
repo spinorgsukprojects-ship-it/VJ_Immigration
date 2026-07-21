@@ -14,23 +14,34 @@ function submitBooking(event) {
   const email = document.getElementById('email').value.trim();
   const service = document.getElementById('service').value;
   const date = document.getElementById('date').value;
+  const time = document.getElementById('time').value;
 
-  if (!fname || !lname || !phone || !email || !service || !date) {
+  if (!fname || !lname || !phone || !email || !service || !date || !time) {
     showToast('Please fill in all required fields.');
     return;
   }
 
   showToast(`Consultation request received, ${fname}! We'll confirm shortly.`);
 
-  ['fname','lname','phone','email','service','date','message'].forEach(id => {
+  ['fname','lname','phone','email','service','date','time','message'].forEach(id => {
     const el = document.getElementById(id);
     if (el.tagName === 'SELECT') el.value = '';
     else el.value = '';
+  });
+
+  document.querySelectorAll('input[name="serviceChoice"]').forEach(input => {
+    input.checked = false;
   });
 }
 
 const today = new Date().toISOString().split('T')[0];
 document.getElementById('date').min = today;
+
+document.querySelectorAll('input[name="serviceChoice"]').forEach(input => {
+  input.addEventListener('change', () => {
+    document.getElementById('service').value = input.value;
+  });
+});
 
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
