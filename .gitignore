@@ -19,3 +19,7 @@ build/
 # Environment files
 .env
 .env.*
+
+# Firebase local files
+.firebase/
+firebase-debug.log

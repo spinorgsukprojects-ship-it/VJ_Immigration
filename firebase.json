@@ -2,7 +2,18 @@
   "hosting": {
     "public": ".",
     "ignore": [
+      ".git",
+      ".git/**",
+      ".firebase",
+      ".firebase/**",
+      ".firebaserc",
+      ".gitignore",
+      ".nojekyll",
       "firebase.json",
+      "firebase-debug.log",
+      "README.md",
+      "package.json",
+      "package-lock.json",
       "**/.*",
       "**/node_modules/**"
     ],
