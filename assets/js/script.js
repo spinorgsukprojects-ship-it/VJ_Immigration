@@ -7,6 +7,7 @@ function showToast(msg) {
 
 function submitBooking(event) {
   if (event) event.preventDefault();
+  const submitButton = document.querySelector('.btn-book');
 
   const fname = document.getElementById('fname').value.trim();
   const lname = document.getElementById('lname').value.trim();
@@ -21,17 +22,29 @@ function submitBooking(event) {
     return;
   }
 
-  showToast(`Consultation request received, ${fname}! We'll confirm shortly.`);
+  if (submitButton) {
+    submitButton.classList.add('is-loading');
+    submitButton.textContent = 'Sending request...';
+  }
 
-  ['fname','lname','phone','email','service','date','time','message'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el.tagName === 'SELECT') el.value = '';
-    else el.value = '';
-  });
+  setTimeout(() => {
+    showToast(`Consultation request received, ${fname}! We'll confirm shortly.`);
 
-  document.querySelectorAll('input[name="serviceChoice"]').forEach(input => {
-    input.checked = false;
-  });
+    ['fname','lname','phone','email','service','date','time','message'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el.tagName === 'SELECT') el.value = '';
+      else el.value = '';
+    });
+
+    document.querySelectorAll('input[name="serviceChoice"]').forEach(input => {
+      input.checked = false;
+    });
+
+    if (submitButton) {
+      submitButton.classList.remove('is-loading');
+      submitButton.textContent = 'Request Consultation';
+    }
+  }, 550);
 }
 
 const today = new Date().toISOString().split('T')[0];
@@ -66,5 +79,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.setAttribute('aria-label', 'Open menu');
     }
+  });
+});
+
+document.querySelectorAll('.faq-list details').forEach(detail => {
+  detail.addEventListener('toggle', () => {
+    if (!detail.open) return;
+    document.querySelectorAll('.faq-list details').forEach(other => {
+      if (other !== detail) other.open = false;
+    });
   });
 });
